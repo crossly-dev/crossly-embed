@@ -1,0 +1,12 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  // Files outside this package that its tests read go here as $TURBO_ROOT$/... (scripts/check-turbo-inputs.mjs).
+  "tasks": {
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$"
+      ]
+    }
+  }
+}
