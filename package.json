@@ -1,6 +1,6 @@
 {
   "name": "@crossly/embed",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Embeddable Crossly catalog and checkout — custom elements for any website.",
   "license": "MIT",
   "homepage": "https://crossly.net",
@@ -35,12 +35,9 @@
   ],
   "scripts": {
     "build": "tsc --emitDeclarationOnly && esbuild src/index.ts --bundle --format=esm --target=es2019 --outfile=dist/index.js",
-    "typecheck": "tsgo --noEmit --tsBuildInfoFile ./node_modules/.cache/tsc-noemit.tsbuildinfo",
+    "typecheck": "tsc --noEmit --tsBuildInfoFile ./node_modules/.cache/tsc-noemit.tsbuildinfo",
     "typecheck:tsc": "tsc --noEmit --tsBuildInfoFile ./node_modules/.cache/tsc-noemit.tsbuildinfo",
-    "test": "vitest run",
-    "lint": "node ../../tools/lint/lint.mjs",
-    "lint:typed": "node ../../tools/lint/lint.mjs --type-aware",
-    "lint:prune": "node ../../tools/lint/lint.mjs --prune"
+    "test": "vitest run"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
@@ -56,7 +53,7 @@
     "access": "public"
   },
   "crossly": {
-    "sourceHash": "989c8cd7b387f5b4dbe428fdf985196fec0f8148c245143fddfd098c7dc4daf9",
+    "sourceHash": "3b6e816489a28a235d683631d72465152f28ebc88840fa2f904e83f1238953af",
     "runtime": "browser"
   }
 }

@@ -1,9 +1,10 @@
 # @crossly/embed
 
+[![npm](https://img.shields.io/npm/v/@crossly/embed)](https://www.npmjs.com/package/@crossly/embed) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Docs](https://img.shields.io/badge/docs-crossly.net-0a7cff.svg)](https://crossly.net/docs/ref-embeds)
+
 Your Crossly listings, on your own website. Two custom elements, no build step.
 
-> **Not on npm yet.** Unreleased — the install below will 404 until the first
-> publish. The hosted script at `https://crossly.net/embed.js` is the intended
+> Also on npm as `@crossly/embed`. The hosted script at `https://crossly.net/embed.js` is the intended
 > way to use this anyway.
 
 ```html
@@ -66,7 +67,7 @@ Every number comes from the Crossly order book, and each widget shows what it re
 
 `crossly_pk_…` is designed to sit in page source. It can read **your own active listings** and **start a checkout**. That's the entire authority — there is no code path from a publishable key to an order, a buyer's address, your cost basis, your margins, your inventory counts, or anyone else's shop.
 
-That's why it isn't a Personal Access Token. A PAT in a public page is a full-access credential published to the world, and no amount of scoping fixes the fact that it's *published*. Mint publishable keys in **Settings → Embeds**.
+That's why it isn't a Personal Access Token. A PAT in a public page is a full-access credential published to the world, and no amount of scoping fixes the fact that it's *published*. Mint publishable keys in **Settings → API & developers → Embed keys** (`https://crossly.net/settings/api/embeds`): a label, the domains allowed to use it, and the snippet ready to copy. Each key belongs to one of your stores and shows that store's listings.
 
 **Optionally lock it to your domains.** An empty allowlist permits any origin, deliberately: if you're embedding on a platform whose domain you don't control, there's no stable origin to name, and a silent 403 on an empty grid isn't something you could diagnose. Add origins once you know them.
 
@@ -109,6 +110,13 @@ document.addEventListener('crossly:checkout', (e) => {
 ## Money is always cents
 
 The API returns integers of cents (`priceCents: 4599`). `formatPrice` is exported if you're rendering your own layout. There are no float dollars anywhere.
+
+## Links
+
+- [Crossly](https://crossly.net): list once, sell on eBay, Poshmark, Mercari, Depop, Etsy and more
+- [Create a free Crossly account](https://crossly.net/register)
+- [Embeds API reference](https://crossly.net/docs/ref-embeds)
+- [All Crossly developer tools](https://github.com/crossly-dev)
 
 ## License
 
