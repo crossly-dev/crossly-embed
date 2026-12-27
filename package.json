@@ -1,6 +1,6 @@
 {
   "name": "@crossly/embed",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Embeddable Crossly catalog and checkout — custom elements for any website.",
   "license": "MIT",
   "homepage": "https://crossly.net",
@@ -53,7 +53,7 @@
     "access": "public"
   },
   "crossly": {
-    "sourceHash": "3b6e816489a28a235d683631d72465152f28ebc88840fa2f904e83f1238953af",
+    "sourceHash": "db26597b2c34e0fd673515ad3b7b1c8df5518b26797f2eea0c5f62d3edd0ef33",
     "runtime": "browser"
   }
 }

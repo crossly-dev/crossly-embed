@@ -163,7 +163,9 @@ export class CrosslyCatalog extends HTMLElement {
   }
 
   attributeChangedCallback(): void {
-    if (this.isConnected) void this.load();
+    // An element already in the page's HTML is UPGRADED when this script loads: the browser reports each attribute
+    // before connectedCallback has built the slot, with isConnected already true. Wait for connectedCallback.
+    if (this.isConnected && this.slotEl) void this.load();
   }
 
   private async load(): Promise<void> {
@@ -247,7 +249,8 @@ export class CrosslyBuyButton extends HTMLElement {
   }
 
   attributeChangedCallback(): void {
-    if (this.isConnected) this.render();
+    // Same as the catalog: during an upgrade the attributes arrive before connectedCallback made the button.
+    if (this.isConnected && this.button) this.render();
   }
 
   private render(): void {

@@ -86,6 +86,24 @@ describe('a q search solves the proof-of-work', () => {
   });
 });
 
+describe('elements already in the page when the script loads (WordPress, any server-rendered HTML)', () => {
+  it('upgrade without an error, and load once', async () => {
+    const fetched = vi.fn(async () => reply(200, []));
+    vi.stubGlobal('fetch', fetched);
+    const errors: unknown[] = [];
+    dom.window.addEventListener('error', (e) => errors.push(e));
+    document.body.innerHTML =
+      '<crossly-catalog pk="crossly_pk_live_test" limit="3"></crossly-catalog>' +
+      '<crossly-buy-button pk="crossly_pk_live_test" listing="l1" label="Buy"></crossly-buy-button>';
+    // Defining the elements now upgrades the two above: attributes are reported before connectedCallback.
+    await import('../index.js');
+    await settle();
+    expect(errors).toEqual([]);
+    expect(fetched).toHaveBeenCalledTimes(1);
+    expect(document.querySelector('crossly-buy-button')!.shadowRoot!.querySelector('button')!.textContent).toBe('Buy');
+  });
+});
+
 describe('crossly:loaded', () => {
   it('fires for an empty catalog too', async () => {
     vi.stubGlobal('fetch', async () => reply(200, []));
