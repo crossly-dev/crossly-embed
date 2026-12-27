@@ -1,11 +1,26 @@
-# @crossly/embed
+<p align="center">
+  <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
+</p>
+<h1 align="center">@crossly/embed</h1>
+<p align="center">Your Crossly listings on your own website: custom elements for a catalog and a buy button, no build step.</p>
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/official-integration.svg" alt="Official Crossly integration" height="28"></a><br>
+  <a href="https://www.npmjs.com/package/@crossly/embed"><img src="https://img.shields.io/npm/v/@crossly/embed" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@crossly/embed"><img src="https://img.shields.io/npm/dm/@crossly/embed" alt="npm downloads"></a>
+  <a href="https://github.com/crossly-dev/crossly-embed/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-embed" alt="License"></a>
+</p>
+<p align="center">
+  <a href="https://crossly.net/docs">Docs</a> ·
+  <a href="https://crossly.net/docs/ref-embeds">Guide</a> ·
+  <a href="https://crossly.net/register">Free account</a> ·
+  <a href="https://github.com/crossly-dev">All Crossly repos</a>
+</p>
 
-[![npm](https://img.shields.io/npm/v/@crossly/embed)](https://www.npmjs.com/package/@crossly/embed) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Docs](https://img.shields.io/badge/docs-crossly.net-0a7cff.svg)](https://crossly.net/docs/ref-embeds)
+## Quick start
 
-Your Crossly listings, on your own website. Two custom elements, no build step.
+The hosted script at `https://crossly.net/embed.js` is the intended way to use this. The npm package is the same code.
 
-> Also on npm as `@crossly/embed`. The hosted script at `https://crossly.net/embed.js` is the intended
-> way to use this anyway.
+Create a publishable key under **Settings → API & developers → Embed keys** (<https://crossly.net/settings/api/embeds>), then:
 
 ```html
 <script src="https://crossly.net/embed.js" async></script>
@@ -17,10 +32,10 @@ That's the whole integration. Paste it into Squarespace, Wix, WordPress, Webflow
 
 ## Why custom elements
 
-Because the people who need this are on eight different site builders and most of them can't run a build step. A custom element is the only thing that works in plain HTML *and* React *and* Vue *and* Svelte without a wrapper per ecosystem — they all speak HTML.
+Because the people who need this are on eight different site builders and most of them can't run a build step. A custom element is the only thing that works in plain HTML *and* React *and* Vue *and* Svelte without a wrapper per ecosystem - they all speak HTML.
 
 ```jsx
-// React — it's just an element
+// React - it's just an element
 <crossly-catalog pk={process.env.NEXT_PUBLIC_CROSSLY_PK} limit="24" />
 ```
 
@@ -65,7 +80,7 @@ Every number comes from the Crossly order book, and each widget shows what it re
 
 ## The key is meant to be public
 
-`crossly_pk_…` is designed to sit in page source. It can read **your own active listings** and **start a checkout**. That's the entire authority — there is no code path from a publishable key to an order, a buyer's address, your cost basis, your margins, your inventory counts, or anyone else's shop.
+`crossly_pk_…` is designed to sit in page source. It can read **your own active listings** and **start a checkout**. That's the entire authority - there is no code path from a publishable key to an order, a buyer's address, your cost basis, your margins, your inventory counts, or anyone else's shop.
 
 That's why it isn't a Personal Access Token. A PAT in a public page is a full-access credential published to the world, and no amount of scoping fixes the fact that it's *published*. Mint publishable keys in **Settings → API & developers → Embed keys** (`https://crossly.net/settings/api/embeds`): a label, the domains allowed to use it, and the snippet ready to copy. Each key belongs to one of your stores and shows that store's listings.
 
@@ -73,7 +88,7 @@ That's why it isn't a Personal Access Token. A PAT in a public page is a full-ac
 
 ## It never takes a payment
 
-`<crossly-buy-button>` sends the buyer to a Crossly-hosted checkout. Card details are never entered on your site — accepting them in a script running on your page would drag *your* site into PCI scope, and you asked for a product grid.
+`<crossly-buy-button>` sends the buyer to a Crossly-hosted checkout. Card details are never entered on your site - accepting them in a script running on your page would drag *your* site into PCI scope, and you asked for a product grid.
 
 It also sets no cookies and reads no storage on your origin, and sends no credentials cross-origin.
 
@@ -102,7 +117,7 @@ Both elements dispatch composed, bubbling events, so the host page can react wit
 document.addEventListener('crossly:loaded', (e) => console.log(e.detail.listings));
 document.addEventListener('crossly:error',  (e) => console.warn(e.detail.message));
 document.addEventListener('crossly:checkout', (e) => {
-  // cancelable — preventDefault() and route it yourself
+  // cancelable - preventDefault() and route it yourself
   console.log(e.detail.checkoutUrl);
 });
 ```
@@ -110,6 +125,10 @@ document.addEventListener('crossly:checkout', (e) => {
 ## Money is always cents
 
 The API returns integers of cents (`priceCents: 4599`). `formatPrice` is exported if you're rendering your own layout. There are no float dollars anywhere.
+
+## Help
+
+Questions or bugs: [support@crossly.net](mailto:support@crossly.net), [crossly.net/contact](https://crossly.net/contact), or open an issue in this repo.
 
 ## Links
 
@@ -121,3 +140,13 @@ The API returns integers of cents (`priceCents: 4599`). `formatPrice` is exporte
 ## License
 
 MIT
+
+---
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
+</p>
+<p align="center">
+  <b>Crossly</b>: list once, sell everywhere.<br>
+  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
+</p>
